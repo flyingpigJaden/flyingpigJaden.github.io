@@ -3,6 +3,8 @@
 <h1>🐠 海洋控制台</h1><p>手机连 CyberAquarium 热点。先让此 HTTPS 页面载入，再点“启用倾倒”；向左或右翻转手机，鱼粮从对应一侧落下。</p>
 <button id="grant">启用倾倒</button><button id="calibrate" type="button">设为起始角度</button>
 <p id="angles">倾斜角度：等待感应数据</p><p id="status">等待授权。倾倒需 HTTPS，手机不能仅打开鱼缸的 HTTP 页面。</p>
+<h2>白底修复</h2><p>先点“设为黑底”；若仍是白色，再点一次“切换黑白显示”。</p>
+<button onclick="bridge('display',{action:'black'})">设为黑底</button><button onclick="bridge('display',{action:'invert'})">切换黑白显示</button>
 <h2>喂鱼</h2>
 <button onclick="feed(25)">左边喂</button><button onclick="feed(50)">中间喂</button><button onclick="feed(75)">右边喂</button>
 <p><label for="position">精确位置：<output id="positionText">50%</output></label><input id="position" type="range" min="8" max="92" value="50" style="width:100%"><button id="customFeed">按此位置喂</button></p>
