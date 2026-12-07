@@ -4,8 +4,8 @@
 <button id="grant">启用倾倒</button><button id="calibrate" type="button">设为起始角度</button>
 <p id="angles">倾斜角度：等待感应数据</p><p id="status">等待授权。倾倒需 HTTPS，手机不能仅打开鱼缸的 HTTP 页面。</p>
 <h2>喂鱼</h2>
-<button onclick="feed(25)">左侧两颗</button><button onclick="feed(50)">中间两颗</button><button onclick="feed(75)">右侧两颗</button>
-<p><label for="position">精确位置：<output id="positionText">50%</output></label><input id="position" type="range" min="8" max="92" value="50" style="width:100%"><button id="customFeed">在这个位置投两颗</button></p>
+<button onclick="feed(25)">左边喂</button><button onclick="feed(50)">中间喂</button><button onclick="feed(75)">右边喂</button>
+<p><label for="position">精确位置：<output id="positionText">50%</output></label><input id="position" type="range" min="8" max="92" value="50" style="width:100%"><button id="customFeed">按此位置喂</button></p>
 <h2>选择鱼群</h2><p>勾选想在鱼缸里出现的种类，点击“应用鱼群”；点鱼的图片也会切换下方的送鱼动画。</p>
 <div id="speciesCards" class="cards"></div><button id="applySpecies">应用鱼群</button><p id="speciesStatus"></p>
 <h2>从手机游进鱼缸</h2><select id="pick"><option value="0">小丑鱼</option><option value="1">蓝倒吊</option><option value="2">镰鱼</option><option value="3">河豚</option><option value="4">鲨鱼</option><option value="5">蝠鲼</option><option value="6">海马</option><option value="7">海龟</option><option value="8">水母</option><option value="9">鱿鱼</option><option value="10">章鱼</option></select><button id="send">送鱼 →</button>
@@ -55,7 +55,7 @@ document.querySelector('#grant').onclick=async()=>{
   if(Math.abs(delta)<12)neutral=true;
   if(neutral&&Math.abs(delta)>30&&Date.now()-last>2200){
     neutral=false;last=Date.now();
-    document.querySelector('#status').textContent='已检测到'+(delta<0?'左':'右')+'倾，正在发送两颗鱼粮…';
+    document.querySelector('#status').textContent='已检测到'+(delta<0?'左':'右')+'倾，正在投喂…';
     bridge('feed',{x:delta<0?25:75})
   }
  });}catch(e){document.querySelector('#status').textContent='授权失败：'+e.message}
